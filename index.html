@@ -821,6 +821,228 @@
             transform: translateX(-50%);
         }
 
+        /* ─── First Screen Layout ────────────────────────────── */
+
+        .nav-links { gap: 26px; }
+        .nav-links a.nav-download {
+            color: var(--accent-cyan);
+            border: 1px solid var(--accent-cyan-border);
+            border-radius: var(--radius-sm);
+            padding: 7px 14px;
+        }
+        .nav-links a.nav-download:hover { background: var(--accent-cyan-dim); border-color: var(--accent-cyan); }
+
+        .hero-grid {
+            width: 100%;
+            padding-left: 48px;
+            padding-right: 48px;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 44px;
+        }
+        .hero-copy .preprint-badge { margin-bottom: 0; }
+
+        @media (min-width: 1000px) {
+            .hero-grid {
+                grid-template-columns: minmax(0, 1fr) minmax(380px, 430px);
+                gap: 56px;
+                align-items: center;
+            }
+            .hero-grid h1 { font-size: clamp(46px, 5.4vw, 78px); }
+        }
+        @media (max-width: 900px) {
+            .hero-grid { padding-left: 28px; padding-right: 28px; }
+        }
+
+        /* ─── Download Card ──────────────────────────────────── */
+
+        .dl-card {
+            width: 100%;
+            max-width: 520px;
+            background: rgba(11,16,32,0.86);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            box-shadow: var(--shadow-card), 0 0 0 1px rgba(0,200,255,0.05);
+        }
+        .dl-card-title { font-size: 1.6rem; margin-bottom: 20px; }
+        .dl-mobile-note { font-size: 0.88rem; line-height: 1.6; color: var(--accent-amber); margin-bottom: 18px; }
+
+        .os-tabs { display: flex; gap: 8px; margin-bottom: 20px; }
+        .os-tab {
+            flex: 1;
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 10px 8px;
+            color: var(--text-secondary);
+            background: transparent;
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: color 0.2s, border-color 0.2s, background 0.2s;
+        }
+        .os-tab:hover { color: var(--text-bright); border-color: var(--accent-cyan-border); }
+        .os-tab[aria-selected="true"] {
+            color: var(--accent-cyan);
+            border-color: var(--accent-cyan);
+            background: var(--accent-cyan-dim);
+        }
+
+        .os-tab:focus-visible,
+        .dl-card a:focus-visible,
+        .gs a:focus-visible,
+        .wsi-cta a:focus-visible,
+        .cta-inner a:focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: 3px; }
+
+        /* Without scripts every system is listed, one after another. */
+        .dl-panel { margin-bottom: 32px; }
+        .js .dl-panel { margin-bottom: 0; }
+        .js .dl-panel[hidden], .js .gs-panel[hidden] { display: none; }
+        .dl-panel-title { margin-bottom: 12px; font-size: 1.1rem; }
+        .js .dl-panel-title { display: none; }
+
+        .dl-card .dl-primary {
+            display: flex;
+            width: 100%;
+            justify-content: center;
+            padding: 17px 14px;
+            font-size: 0.86rem;
+        }
+        .dl-primary span { white-space: nowrap; }
+        .dl-size { font-weight: 400; opacity: 0.72; }
+
+        .dl-check {
+            margin-top: 14px;
+            font-size: 0.88rem;
+            line-height: 1.65;
+            color: var(--text-secondary);
+        }
+        .dl-check strong { color: var(--text-primary); font-weight: 500; }
+
+        .dl-check a, .dl-foot a, .gs-more a {
+            color: var(--accent-cyan);
+            text-decoration: none;
+            border-bottom: 1px solid var(--accent-cyan-border);
+            transition: border-color 0.2s;
+        }
+        .dl-check a:hover, .dl-foot a:hover, .gs-more a:hover { border-bottom-color: var(--accent-cyan); }
+
+        /* The other versions stay folded away until the visitor asks for them. */
+        .dl-others {
+            margin-top: 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+        .dl-others-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 16px;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            cursor: pointer;
+            list-style: none;
+            user-select: none;
+            transition: color 0.2s, background 0.2s;
+        }
+        .dl-others-title::-webkit-details-marker { display: none; }
+        .dl-others-title:hover { color: var(--accent-cyan); background: rgba(0,200,255,0.04); }
+        .dl-others-title:focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: -2px; }
+        .dl-chevron { flex-shrink: 0; transition: transform 0.25s ease; }
+        .dl-others[open] .dl-chevron { transform: rotate(180deg); }
+
+        .dl-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto auto;
+            column-gap: 14px;
+            align-items: center;
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .dl-row:hover { background: var(--accent-cyan-dim); }
+        .dl-row-name { font-size: 0.95rem; color: var(--text-bright); }
+        .dl-row-size { font-family: var(--font-mono); font-size: 0.74rem; white-space: nowrap; color: var(--text-secondary); }
+        .dl-row-get {
+            font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase;
+            color: var(--accent-cyan);
+            border: 1px solid var(--accent-cyan-border);
+            border-radius: var(--radius-sm);
+            padding: 5px 10px;
+            transition: background 0.2s, border-color 0.2s;
+        }
+        .dl-row:hover .dl-row-get { border-color: var(--accent-cyan); background: rgba(0,200,255,0.14); }
+
+        .dl-foot {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-subtle);
+            font-size: 0.84rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+        .dl-foot-sep { margin: 0 6px; opacity: 0.5; }
+
+        .wsi-cta { margin-top: 32px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+        .wsi-req { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.02em; color: var(--text-secondary); }
+
+        /* ─── Get Started ────────────────────────────────────── */
+
+        .gs { position: relative; z-index: 1; }
+        .gs .os-tabs { max-width: 420px; margin-bottom: 32px; }
+
+        .gs-steps {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+        .gs-step {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-md);
+            padding: 30px 28px;
+        }
+        .gs-num {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            letter-spacing: 0.14em;
+            color: var(--accent-cyan);
+            margin-bottom: 14px;
+        }
+        .gs-step h3 { font-size: 1.35rem; margin-bottom: 12px; }
+        .gs-step p { font-size: 0.95rem; line-height: 1.75; }
+        .gs-step p + p { margin-top: 12px; }
+        .gs-step .gs-tip {
+            font-size: 0.86rem;
+            line-height: 1.65;
+            padding-left: 14px;
+            border-left: 2px solid var(--border-default);
+        }
+        .gs-tip strong { color: var(--text-primary); font-weight: 500; }
+        .gs-step em { font-style: normal; color: var(--text-primary); }
+        .gs-step code { font-family: var(--font-mono); font-size: 0.86em; color: var(--text-primary); overflow-wrap: anywhere; }
+        .gs-more { margin-top: 28px; font-size: 0.95rem; }
+
+        @media (max-width: 600px) {
+            .dl-card { padding: 22px 18px; }
+            .dl-card .dl-primary { font-size: 0.78rem; gap: 8px; letter-spacing: 0.02em; }
+            .dl-row { grid-template-columns: minmax(0, 1fr) auto; }
+            .dl-row-get { display: none; }
+            .gs-step { padding: 24px 20px; }
+        }
+
         /* ─── General Button ─────────────────────────────────── */
 
         .btn {
@@ -932,6 +1154,8 @@
             <li><a href="#applications">Use-Cases</a></li>
             <li><a href="#onsight-wsi">OnSight-WSI</a></li>
             <li><a href="#team">Team</a></li>
+            <li><a href="#get-started">Get Started</a></li>
+            <li><a href="#download" class="nav-download">Download</a></li>
         </ul>
     </div>
 </nav>
@@ -969,7 +1193,8 @@
         <text x="330" y="204" font-size="10" fill="#00c8ff" stroke="none" font-family="monospace" opacity="0.7">90°</text>
     </svg>
 
-    <div class="container hero-content">
+    <div class="container hero-content hero-grid">
+        <div class="hero-copy">
         <p class="hero-eyebrow fade-up">Real-Time Computational Pathology Companion</p>
         <h1 class="fade-up" style="transition-delay:0.08s">
             Bring <em>AI Insights</em><br>Directly To<br>Your Workflow.
@@ -989,57 +1214,63 @@
             </a>
         </div>
 
-        <!-- Downloads -->
-        <div class="hero-downloads fade-up" style="transition-delay:0.30s">
-            <!--
-            ─── Original multi-platform download dropdown (disabled, replaced by Zenodo link) ───
-            <details class="dropdown">
-                <summary class="dropdown-btn">
-                    Download OnSight Pathology
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </summary>
-                <div class="dropdown-content">
-                    <div class="dropdown-group">
-                        <span class="dropdown-group-title">Windows</span>
-                        <div class="dropdown-links">
-                            <a href="https://download-gate.hujinzheneric.workers.dev/dl?file=OnSightPathology_v1.0.0_Windows/OnSightPathologyInstaller_GPU.exe&v=1.0.0&p=windows_gpu" target="_blank">GPU Edition</a>
-                            <a href="https://github.com/onsightpathology/onsightpathology.github.io/releases/download/OnSight_Release_v1.1/OnSightPathologyInstaller-cpu.exe" target="_blank">CPU Edition</a>
-                        </div>
-                    </div>
-                    <div class="dropdown-group">
-                        <span class="dropdown-group-title">macOS</span>
-                        <div class="dropdown-links">
-                            <a href="https://download-gate.hujinzheneric.workers.dev/dl?file=OnSightPathology_v1.0.0_Macbook/OnSightPathology_Mac(Apple_Silicon).zip&v=1.0.0&p=mac-silicon" target="_blank">Apple Silicon</a>
-                            <a href="https://download-gate.hujinzheneric.workers.dev/dl?file=OnSightPathology_v1.0.0_Macbook/OnSightPathology_Mac(Intel).zip&v=1.0.0&p=mac-intel" target="_blank">Intel Chip</a>
-                        </div>
-                    </div>
-                    <div class="dropdown-group">
-                        <span class="dropdown-group-title">Linux</span>
-                        <div class="dropdown-links">
-                            <a href="https://download-gate.hujinzheneric.workers.dev/dl?file=OnSightPathology_v1.0.0_Linux/OnSightPathology_Linux.zip&v=1.0.0&p=linux" target="_blank">Ubuntu (Beta)</a>
-                        </div>
-                    </div>
-                </div>
-            </details>
+        </div>
 
-            <div class="download-notice">
-                ⚠️ For Windows users: If model downloads fail during first launch,
-                try running OnSight Pathology as Administrator and press Enter when
-                the terminal appears.
+        <!-- Download card -->
+        <div class="dl-card fade-up" id="download" style="transition-delay:0.30s">
+            <h2 class="dl-card-title">Download OnSight Pathology</h2>
+            <p class="dl-mobile-note" id="dl-mobile-note" hidden>OnSight Pathology runs on Windows, macOS and Linux computers.</p>
+
+            <div class="os-tabs" role="tablist" aria-label="Operating system">
+                <button type="button" class="os-tab" role="tab" id="dl-tab-windows" aria-controls="dl-panel-windows" aria-selected="true" data-os="windows">Windows</button>
+                <button type="button" class="os-tab" role="tab" id="dl-tab-macos" aria-controls="dl-panel-macos" aria-selected="false" tabindex="-1" data-os="macos">macOS</button>
+                <button type="button" class="os-tab" role="tab" id="dl-tab-linux" aria-controls="dl-panel-linux" aria-selected="false" tabindex="-1" data-os="linux">Linux</button>
             </div>
 
-            <a href="https://download-gate.hujinzheneric.workers.dev/dl?file=OnSightPathology_WSI_v1.0.0/OnSightPathologyWSIInstaller.exe&v=1.0.0&p=WSI" target="_blank" class="wsi-link-btn">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                Download OnSight-WSI (Windows GPU)
-            </a>
-            ─── End of original download block ───
-            -->
+            <!-- Windows -->
+            <div class="dl-panel" role="tabpanel" id="dl-panel-windows" aria-labelledby="dl-tab-windows" data-os="windows">
+                <h3 class="dl-panel-title">Windows</h3>
+                <a class="dropdown-btn dl-primary" href="https://download.onsightpathology.org/Windows/OnSightPathology_Windows_GPU.exe" data-guide="windows">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <span>Download for Windows</span><span class="dl-size">3.7 GB</span>
+                </a>
+                <details class="dl-others">
+                    <summary class="dl-others-title">Other versions for Windows <svg class="dl-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>
+                    <a class="dl-row" href="https://download.onsightpathology.org/Windows/OnSightPathology_Windows_CPU.exe" data-guide="windows"><span class="dl-row-name">CPU version</span><span class="dl-row-size">427 MB</span><span class="dl-row-get" aria-hidden="true">Download</span></a>
+                    <a class="dl-row" href="https://download.onsightpathology.org/Windows/OnSightPathology_Windows_GPU_Offline.zip" data-guide="windows"><span class="dl-row-name">Offline GPU version</span><span class="dl-row-size">8.1 GB</span><span class="dl-row-get" aria-hidden="true">Download</span></a>
+                    <a class="dl-row" href="https://download.onsightpathology.org/OnSight_WSI/OnSight_WSI.exe"><span class="dl-row-name">OnSight-WSI</span><span class="dl-row-size">2.0 GB</span><span class="dl-row-get" aria-hidden="true">Download</span></a>
+                </details>
+            </div>
 
-            <!-- Unified Zenodo download link -->
-            <a href="https://zenodo.org/records/20818801" target="_blank" class="dropdown-btn">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                Download OnSight Pathology on Zenodo
-            </a>
+            <!-- macOS -->
+            <div class="dl-panel" role="tabpanel" id="dl-panel-macos" aria-labelledby="dl-tab-macos" data-os="macos">
+                <h3 class="dl-panel-title">macOS</h3>
+                <a class="dropdown-btn dl-primary" href="https://download.onsightpathology.org/macOS/OnSightPathology_Mac_AppleSilicon.zip" data-guide="macos">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <span>Download for macOS</span><span class="dl-size">1.0 GB</span>
+                </a>
+                <details class="dl-others">
+                    <summary class="dl-others-title">Other versions for macOS <svg class="dl-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>
+                    <a class="dl-row" href="https://download.onsightpathology.org/macOS/OnSightPathology_Mac_Intel.zip" data-guide="macos"><span class="dl-row-name">Intel version</span><span class="dl-row-size">1.1 GB</span><span class="dl-row-get" aria-hidden="true">Download</span></a>
+                    <a class="dl-row" href="https://download.onsightpathology.org/macOS/OnSightPathology_Mac_AppleSilicon_Offline.zip" data-guide="macos"><span class="dl-row-name">Offline version</span><span class="dl-row-size">4.6 GB</span><span class="dl-row-get" aria-hidden="true">Download</span></a>
+                </details>
+            </div>
+
+            <!-- Linux -->
+            <div class="dl-panel" role="tabpanel" id="dl-panel-linux" aria-labelledby="dl-tab-linux" data-os="linux">
+                <h3 class="dl-panel-title">Linux</h3>
+                <a class="dropdown-btn dl-primary" href="https://download.onsightpathology.org/Linux/OnSightPathology_Linux.zip" data-guide="linux">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <span>Download for Linux</span><span class="dl-size">5.5 GB</span>
+                </a>
+                <p class="dl-check"><strong>Beta release for Ubuntu 22.04 or later.</strong></p>
+            </div>
+
+            <p class="dl-foot">
+                <a href="#get-started">How to install</a>
+                <span class="dl-foot-sep" aria-hidden="true">·</span>
+                Trouble downloading? <a href="https://doi.org/10.5281/zenodo.20402049" target="_blank" rel="noopener">Get it from Zenodo</a>
+            </p>
         </div>
     </div>
 </section>
@@ -1242,8 +1473,12 @@
         <div class="wsi-inner fade-up">
             <h2 class="section-title" style="justify-content:center; text-align:center;">OnSight-WSI Extension</h2>
             <p>
-                <strong>OnSight-WSI</strong> is a dedicated Whole Slide Image extension built natively for Windows GPUs. It processes full-resolution slides (SVS, NDPI, TIFF) through a custom interactive viewer, enabling real-time, aligned overlays of <strong>HAVOC morphologic heterogeneity</strong> and <strong>RetinaNet-based mitosis detection</strong>. Download the extension from the links above to integrate it into your workflow.
+                <strong>OnSight-WSI</strong> is a dedicated Whole Slide Image extension built natively for Windows GPUs. It processes full-resolution slides (SVS, NDPI, TIFF) through a custom interactive viewer, enabling real-time, aligned overlays of <strong>HAVOC morphologic heterogeneity</strong> and <strong>RetinaNet-based mitosis detection</strong>.
             </p>
+            <div class="wsi-cta">
+                <a href="https://download.onsightpathology.org/OnSight_WSI/OnSight_WSI.exe" class="btn">Download OnSight-WSI</a>
+                <span class="wsi-req">Requires Windows with an NVIDIA GPU&ensp;·&ensp;2.0 GB</span>
+            </div>
         </div>
     </div>
 </section>
@@ -1267,10 +1502,96 @@
 
 
 <!-- ═══════════════════════════════════════════════════════
-     08 — FAQ
+     08 — GET STARTED
 ════════════════════════════════════════════════════════ -->
-<section id="faq" class="surface">
+<section id="get-started" class="surface">
     <span class="section-ghost-num">08</span>
+    <div class="container">
+        <h2 class="section-title fade-up">Get Started</h2>
+        <div class="gs fade-up">
+            <div class="os-tabs" role="tablist" aria-label="Operating system for the installation steps">
+                <button type="button" class="os-tab" role="tab" id="gs-tab-windows" aria-controls="gs-panel-windows" aria-selected="true" data-os="windows">Windows</button>
+                <button type="button" class="os-tab" role="tab" id="gs-tab-macos" aria-controls="gs-panel-macos" aria-selected="false" tabindex="-1" data-os="macos">macOS</button>
+                <button type="button" class="os-tab" role="tab" id="gs-tab-linux" aria-controls="gs-panel-linux" aria-selected="false" tabindex="-1" data-os="linux">Linux</button>
+            </div>
+
+            <div class="gs-panel" role="tabpanel" id="gs-panel-windows" aria-labelledby="gs-tab-windows" data-os="windows">
+                <ol class="gs-steps">
+                    <li class="gs-step">
+                        <span class="gs-num" aria-hidden="true">01</span>
+                        <h3>Install</h3>
+                        <p>Run the installer you downloaded and follow the prompts.</p>
+                        <p class="gs-tip"><strong>Offline GPU version:</strong> unzip the file, then run <code>OnSightPathologyInstaller_Local.exe</code> in the extracted <code>output</code> folder.</p>
+                        <p class="gs-tip"><strong>Security prompt?</strong> Choose <em>More info</em>, then <em>Run anyway</em>. The installer is not code-signed yet.</p>
+                    </li>
+                    <li class="gs-step">
+                        <span class="gs-num" aria-hidden="true">02</span>
+                        <h3>First launch</h3>
+                        <p>The first time it starts, OnSight Pathology downloads about 5 GB of AI models. This happens once and needs an internet connection.</p>
+                        <p class="gs-tip"><strong>Offline GPU version:</strong> the models are already included.</p>
+                    </li>
+                    <li class="gs-step">
+                        <span class="gs-num" aria-hidden="true">03</span>
+                        <h3>Start analysing</h3>
+                        <p>Open a slide in any slide viewer. In OnSight Pathology, select the area of your screen to analyse and choose a model. Results appear as a live overlay as you move through the slide.</p>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="gs-panel" role="tabpanel" id="gs-panel-macos" aria-labelledby="gs-tab-macos" data-os="macos">
+                <ol class="gs-steps">
+                    <li class="gs-step">
+                        <span class="gs-num" aria-hidden="true">01</span>
+                        <h3>Install</h3>
+                        <p>Unzip the download, then open <code>OnSightPathology_App.app</code> in the extracted folder.</p>
+                        <p class="gs-tip"><strong>Blocked by macOS?</strong> The app is not notarised yet. Right-click the app and choose <em>Open</em>. On macOS 15 or later, open System Settings, go to Privacy &amp; Security and click <em>Open Anyway</em>.</p>
+                    </li>
+                    <li class="gs-step">
+                        <span class="gs-num" aria-hidden="true">02</span>
+                        <h3>First launch</h3>
+                        <p>The first time it starts, OnSight Pathology downloads about 5 GB of AI models. This happens once and needs an internet connection.</p>
+                        <p class="gs-tip"><strong>Offline version:</strong> the models are already included.</p>
+                    </li>
+                    <li class="gs-step">
+                        <span class="gs-num" aria-hidden="true">03</span>
+                        <h3>Start analysing</h3>
+                        <p>Open a slide in any slide viewer. In OnSight Pathology, select the area of your screen to analyse and choose a model. Results appear as a live overlay as you move through the slide.</p>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="gs-panel" role="tabpanel" id="gs-panel-linux" aria-labelledby="gs-tab-linux" data-os="linux">
+                <ol class="gs-steps">
+                    <li class="gs-step">
+                        <span class="gs-num" aria-hidden="true">01</span>
+                        <h3>Install</h3>
+                        <p>Unzip the download. In a terminal, go to the extracted <code>app</code> folder and run <code>./app</code>.</p>
+                        <p class="gs-tip">Beta release for Ubuntu 22.04 or later.</p>
+                    </li>
+                    <li class="gs-step">
+                        <span class="gs-num" aria-hidden="true">02</span>
+                        <h3>First launch</h3>
+                        <p>The first time it starts, OnSight Pathology downloads about 5 GB of AI models. This happens once and needs an internet connection.</p>
+                    </li>
+                    <li class="gs-step">
+                        <span class="gs-num" aria-hidden="true">03</span>
+                        <h3>Start analysing</h3>
+                        <p>Open a slide in any slide viewer. In OnSight Pathology, select the area of your screen to analyse and choose a model. Results appear as a live overlay as you move through the slide.</p>
+                    </li>
+                </ol>
+            </div>
+
+            <p class="gs-more">Want to see it first? <a href="#demo">Watch the demo</a>.</p>
+        </div>
+    </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     09 — FAQ
+════════════════════════════════════════════════════════ -->
+<section id="faq">
+    <span class="section-ghost-num">09</span>
     <div class="container" style="max-width:820px">
         <h2 class="section-title fade-up">Common Questions</h2>
 
@@ -1282,7 +1603,7 @@
                     <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                 </summary>
                 <div class="faq-body">
-                    For optimal real-time performance, a Windows PC with a dedicated NVIDIA GPU (RTX 20-series or newer) is recommended. The software remains functional on CPU-only systems with a slight delay in inference. For macOS, systems with both Apple Silicon and Intel processors are supported, although computationally heavy modules may experience slower performance on Intel processors.
+                    For optimal real-time performance, a Windows PC with a dedicated NVIDIA GPU (GeForce GTX 10-series or later) is recommended. The software remains functional on CPU-only systems with a slight delay in inference. For macOS, systems with both Apple Silicon and Intel processors are supported, although computationally heavy modules may experience slower performance on Intel processors.
                 </div>
             </details>
 
@@ -1319,52 +1640,10 @@
         <div class="cta-inner fade-up">
             <h2 class="section-title">Ready to Augment Your Workflow?</h2>
             <p>Download the latest version of OnSight. It's free, secure, and ready to use in minutes.</p>
-
-            <div class="cta-downloads">
-                <!--
-                ─── Original CTA multi-platform download dropdown (disabled, replaced by Zenodo link) ───
-                <details class="dropdown">
-                    <summary class="dropdown-btn">
-                        Download OnSight Pathology
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                    </summary>
-                    <div class="dropdown-content">
-                        <div class="dropdown-group">
-                            <span class="dropdown-group-title">Windows</span>
-                            <div class="dropdown-links">
-                                <a href="https://download-gate.hujinzheneric.workers.dev/dl?file=OnSightPathology_v1.0.0_Windows/OnSightPathologyInstaller_GPU.exe&v=1.0.0&p=windows_gpu" target="_blank">GPU</a>
-                                <a href="https://github.com/onsightpathology/onsightpathology.github.io/releases/download/OnSight_Release_v1.1/OnSightPathologyInstaller-cpu.exe" target="_blank">CPU</a>
-                            </div>
-                        </div>
-                        <div class="dropdown-group">
-                            <span class="dropdown-group-title">macOS</span>
-                            <div class="dropdown-links">
-                                <a href="https://download-gate.hujinzheneric.workers.dev/dl?file=OnSightPathology_v1.0.0_Macbook/OnSightPathology_Mac(Apple_Silicon).zip&v=1.0.0&p=mac-silicon" target="_blank">M-Series</a>
-                                <a href="https://download-gate.hujinzheneric.workers.dev/dl?file=OnSightPathology_v1.0.0_Macbook/OnSightPathology_Mac(Intel).zip&v=1.0.0&p=mac-intel" target="_blank">Intel</a>
-                            </div>
-                        </div>
-                        <div class="dropdown-group">
-                            <span class="dropdown-group-title">Linux</span>
-                            <div class="dropdown-links">
-                                <a href="https://download-gate.hujinzheneric.workers.dev/dl?file=OnSightPathology_v1.0.0_Linux/OnSightPathology_Linux.zip&v=1.0.0&p=linux" target="_blank">Ubuntu Beta</a>
-                            </div>
-                        </div>
-                    </div>
-                </details>
-
-                <a href="https://download-gate.hujinzheneric.workers.dev/dl?file=OnSightPathology_WSI_v1.0.0/OnSightPathologyWSIInstaller.exe&v=1.0.0&p=WSI" target="_blank" class="wsi-link-btn">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                    Download OnSight-WSI (Windows GPU)
-                </a>
-                ─── End of original CTA download block ───
-                -->
-
-                <!-- Unified Zenodo download link -->
-                <a href="https://zenodo.org/records/20818801" target="_blank" class="dropdown-btn">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                    Download OnSight Pathology on Zenodo
-                </a>
-            </div>
+            <a href="#download" class="dropdown-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Download OnSight Pathology
+            </a>
         </div>
     </div>
 </section>
@@ -1493,6 +1772,63 @@
         navbar.classList.toggle('scrolled', y > 20);
         lastY = Math.max(0, y);
     }, { passive: true });
+
+    // ── Downloads and installation steps: show the visitor's system ──
+    document.documentElement.classList.add('js');
+
+    function detectOS() {
+        const ua = navigator.userAgent || '';
+        const platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+        const iPad = /Mac/i.test(platform) && navigator.maxTouchPoints > 1;
+        if (/Android|iPhone|iPad|iPod/i.test(ua) || iPad) return 'mobile';
+        if (/Win/i.test(platform) || /Windows/i.test(ua)) return 'windows';
+        if (/Mac/i.test(platform) || /Macintosh/i.test(ua)) return 'macos';
+        if (/Linux|X11|CrOS/i.test(platform + ' ' + ua)) return 'linux';
+        return null;
+    }
+
+    const osTabs = Array.from(document.querySelectorAll('.os-tab'));
+    const osPanels = Array.from(document.querySelectorAll('.dl-panel, .gs-panel'));
+
+    // Choosing a system in one place changes it everywhere on the page.
+    function selectOS(os, focusTab) {
+        osTabs.forEach(tab => {
+            const on = tab.dataset.os === os;
+            tab.setAttribute('aria-selected', on ? 'true' : 'false');
+            tab.tabIndex = on ? 0 : -1;
+        });
+        osPanels.forEach(panel => { panel.hidden = panel.dataset.os !== os; });
+        if (focusTab) focusTab.focus();
+    }
+
+    document.querySelectorAll('.os-tabs').forEach(group => {
+        const groupTabs = Array.from(group.querySelectorAll('.os-tab'));
+        groupTabs.forEach((tab, i) => {
+            tab.addEventListener('click', () => selectOS(tab.dataset.os));
+            tab.addEventListener('keydown', e => {
+                if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+                e.preventDefault();
+                const next = groupTabs[(i + (e.key === 'ArrowRight' ? 1 : groupTabs.length - 1)) % groupTabs.length];
+                selectOS(next.dataset.os, next);
+            });
+        });
+    });
+
+    const detectedOS = detectOS();
+    selectOS(['windows', 'macos', 'linux'].includes(detectedOS) ? detectedOS : 'windows');
+    if (detectedOS === 'mobile') document.getElementById('dl-mobile-note').hidden = false;
+
+    // After a download starts, bring the installation steps for that system into view.
+    document.querySelectorAll('a[data-guide]').forEach(link => {
+        link.addEventListener('click', e => {
+            if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
+            const os = link.dataset.guide;
+            setTimeout(() => {
+                selectOS(os);
+                document.getElementById('get-started').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 900);
+        });
+    });
 
     // ── Close dropdowns on outside click ────────────────────
     document.addEventListener('click', e => {
